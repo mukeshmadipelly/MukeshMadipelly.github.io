@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: "JetBrains Mono", monospace;
+  }
+}
+
+/* Hide scrollbars cleanly inside modals while keeping wheel/touch scroll */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* GSAP Flip Projects Grid — 3 columns x 2 rows below featured card, sized to fit between bars */
+.flip-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: 15.5rem repeat(2, 5rem);
+  gap: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .flip-projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 19rem repeat(3, 5.25rem);
+  }
+}
+
+.flip-card-item[data-slot="0"] {
+  grid-column: 1 / -1;
+  grid-row: 1 / 2;
+  z-index: 2;
+}

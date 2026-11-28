@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#064e3b"/>
+      <stop offset="55%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg3)"/>
+  <circle cx="490" cy="100" r="135" fill="#34d399" fill-opacity="0.14"/>
+  <circle cx="140" cy="310" r="120" fill="#2dd4bf" fill-opacity="0.14"/>
+  <!-- Shopping Bag -->
+  <rect x="176" y="142" width="136" height="148" rx="22" fill="#10b981" fill-opacity="0.22" stroke="#6ee7b7" stroke-width="2.5"/>
+  <path d="M214 142v-18c0-16.57 13.43-30 30-30s30 13.43 30 30v18" stroke="#a7f3d0" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="222" cy="184" r="6" fill="#a7f3d0"/>
+  <circle cx="266" cy="184" r="6" fill="#a7f3d0"/>
+  <path d="M224 220c8 12 32 12 40 0" stroke="#6ee7b7" stroke-width="3" stroke-linecap="round"/>
+  <!-- AI Tool Nodes -->
+  <rect x="356" y="122" width="136" height="46" rx="14" fill="#ffffff" fill-opacity="0.1" stroke="#5eead4" stroke-opacity="0.5" stroke-width="2"/>
+  <circle cx="384" cy="145" r="8" fill="#34d399"/>
+  <rect x="404" y="140" width="68" height="10" rx="5" fill="#ccfbf1" fill-opacity="0.8"/>
+
+  <rect x="356" y="182" width="136" height="46" rx="14" fill="#ffffff" fill-opacity="0.1" stroke="#5eead4" stroke-opacity="0.5" stroke-width="2"/>
+  <circle cx="384" cy="205" r="8" fill="#2dd4bf"/>
+  <rect x="404" y="200" width="56" height="10" rx="5" fill="#ccfbf1" fill-opacity="0.8"/>
+
+  <rect x="356" y="242" width="136" height="46" rx="14" fill="#ffffff" fill-opacity="0.1" stroke="#5eead4" stroke-opacity="0.5" stroke-width="2"/>
+  <circle cx="384" cy="265" r="8" fill="#38bdf8"/>
+  <rect x="404" y="260" width="64" height="10" rx="5" fill="#ccfbf1" fill-opacity="0.8"/>
+</svg>
