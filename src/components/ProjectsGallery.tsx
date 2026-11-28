@@ -65,9 +65,9 @@ export function ProjectsGallery() {
   return (
     <section
       id="projects"
-      className="relative mx-auto flex min-h-screen max-w-5xl flex-col justify-center px-4 pt-20 pb-24"
+      className="relative mx-auto flex min-h-screen max-w-5xl flex-col justify-center px-4 pt-16 pb-20"
     >
-      <div className="mb-6 text-center">
+      <div className="mb-4 text-center">
         <h2 className="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl dark:text-white">
           Featured Projects
         </h2>

@@ -31,14 +31,14 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center justify-center px-4 pt-24 pb-20"
+      className="relative flex min-h-screen items-center justify-center px-4 pt-20 pb-16"
     >
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease: "easeOut" }}
         className={cn(
-          "mx-auto max-w-4xl rounded-3xl border p-8 text-center backdrop-blur-md sm:p-12",
+          "mx-auto max-w-4xl rounded-3xl border p-6 text-center backdrop-blur-md sm:p-8",
           "border-white/50 bg-white/30 shadow-[0_12px_40px_rgba(15,23,42,0.06)]",
           "dark:border-white/15 dark:bg-slate-900/35 dark:shadow-[0_12px_40px_rgba(0,0,0,0.35)]"
         )}
@@ -121,16 +121,16 @@ export function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="relative mx-auto flex min-h-screen max-w-5xl flex-col justify-center px-4 pt-20 pb-24"
+      className="relative mx-auto flex min-h-screen max-w-5xl flex-col justify-center px-4 pt-16 pb-20"
     >
-      <div className="mb-8 text-center">
+      <div className="mb-5 text-center">
         <h2 className="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl dark:text-white">
           Work Experience
         </h2>
       </div>
 
       {/* 2 cards per row: Zyrix & Syneriq on top, Infosys & MetaCraft below */}
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {EXPERIENCES.map((exp, idx) => (
           <motion.button
             key={`${exp.company}-${exp.period}`}
@@ -143,7 +143,7 @@ export function ExperienceSection() {
             onClick={() => setSelectedExp(exp)}
             className={cn(
               glassCard,
-              "group flex cursor-pointer flex-col justify-between p-5 text-left transition-shadow hover:shadow-[0_18px_44px_rgba(15,23,42,0.14)] dark:hover:shadow-[0_18px_44px_rgba(0,0,0,0.55)]"
+              "group flex cursor-pointer flex-col justify-between p-4 text-left transition-shadow hover:shadow-[0_18px_44px_rgba(15,23,42,0.14)] dark:hover:shadow-[0_18px_44px_rgba(0,0,0,0.55)]"
             )}
           >
             <div>
@@ -296,16 +296,16 @@ export function ExperienceSection() {
 export function SkillsSection() {
   return (
     <section id="skills" className="relative mx-auto max-w-6xl px-4">
-      <div className="flex min-h-screen flex-col justify-center pt-20 pb-24">
-        <div className="mb-8 text-center">
+      <div className="flex min-h-screen flex-col justify-center pt-16 pb-20">
+        <div className="mb-5 text-center">
           <h2 className="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl dark:text-white">
             Skills &amp; Expertise
           </h2>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {SKILL_GROUPS.map((group) => (
-            <div key={group.title} className={cn(glassCard, "p-6")}>
+            <div key={group.title} className={cn(glassCard, "p-4")}>
               <div className="flex items-center justify-between">
                 <h3 className="text-base font-bold text-slate-950 dark:text-white">
                   {group.title}
@@ -314,7 +314,7 @@ export function SkillsSection() {
                   {group.skills.length}
                 </span>
               </div>
-              <div className="mt-4 flex flex-wrap gap-1.5">
+              <div className="mt-3 flex flex-wrap gap-1.5">
                 {group.skills.map((skill) => (
                   <span
                     key={skill}
@@ -330,14 +330,14 @@ export function SkillsSection() {
       </div>
 
       {/* Education & Certifications on its own full-viewport frame */}
-      <div className="flex min-h-screen flex-col justify-center pt-20 pb-24">
-        <div className="grid gap-6 lg:grid-cols-12">
-          <div className={cn(glassCard, "p-6 sm:p-7 lg:col-span-7")}>
+      <div className="flex min-h-screen flex-col justify-center pt-16 pb-20">
+        <div className="grid gap-4 lg:grid-cols-12">
+          <div className={cn(glassCard, "p-5 sm:p-6 lg:col-span-7")}>
             <div className="flex items-center gap-2 text-sm font-bold text-slate-950 dark:text-white">
               <GraduationCap className="h-5 w-5 text-sky-600 dark:text-sky-400" />
               Education
             </div>
-            <div className="mt-4 space-y-4">
+            <div className="mt-3 space-y-3">
               {EDUCATION.map((edu) => (
                 <div
                   key={edu.degree}
@@ -364,12 +364,12 @@ export function SkillsSection() {
             </div>
           </div>
 
-          <div className={cn(glassCard, "p-6 sm:p-7 lg:col-span-5")}>
+          <div className={cn(glassCard, "p-5 sm:p-6 lg:col-span-5")}>
             <div className="flex items-center gap-2 text-sm font-bold text-slate-950 dark:text-white">
               <Award className="h-5 w-5 text-sky-600 dark:text-sky-400" />
               Certifications &amp; Honors
             </div>
-            <ul className="mt-4 space-y-3">
+            <ul className="mt-3 space-y-2">
               {CERTIFICATIONS.map((cert) => (
                 <li
                   key={cert}
@@ -430,9 +430,9 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative mx-auto flex min-h-screen max-w-5xl flex-col justify-center px-4 pt-20 pb-24"
+      className="relative mx-auto flex min-h-screen max-w-5xl flex-col justify-center px-4 pt-16 pb-20"
     >
-      <div className="mb-8 text-center">
+      <div className="mb-5 text-center">
         <h2 className="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl dark:text-white">
           Let&apos;s Connect
         </h2>
@@ -440,7 +440,7 @@ export function ContactSection() {
 
       <form
         onSubmit={handleSubmit}
-        className={cn(glassCard, "mx-auto w-full max-w-xl space-y-4 p-7")}
+        className={cn(glassCard, "mx-auto w-full max-w-xl space-y-3 p-5 sm:p-6")}
       >
         <div>
           <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
@@ -506,7 +506,7 @@ export function ContactSection() {
         </p>
       </form>
 
-      <footer className="mt-14 text-center text-xs font-medium text-slate-700/80 dark:text-slate-400">
+      <footer className="mt-8 text-center text-xs font-medium text-slate-700/80 dark:text-slate-400">
         Designed &amp; Developed by {PROFILE.name}
       </footer>
     </section>
