@@ -391,14 +391,40 @@ export function ContactSection() {
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
   const [message, setMessage] = useState("")
-  const [sent, setSent] = useState(false)
+  const [sendStatus, setSendStatus] = useState<"idle" | "sending" | "sent" | "error">("idle")
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${name || "Visitor"}`)
-    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`)
-    window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`
-    setSent(true)
+    setSendStatus("sending")
+
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${PROFILE.email}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          message,
+          _subject: `Portfolio inquiry from ${name}`,
+          _template: "table",
+        }),
+      })
+      const result = await response.json()
+
+      if (!response.ok || !result.success) {
+        throw new Error("Form submission failed")
+      }
+
+      setSendStatus("sent")
+      setName("")
+      setEmail("")
+      setMessage("")
+    } catch {
+      setSendStatus("error")
+    }
   }
 
   return (
@@ -422,6 +448,7 @@ export function ContactSection() {
           </label>
           <input
             type="text"
+            name="name"
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -435,6 +462,7 @@ export function ContactSection() {
           </label>
           <input
             type="email"
+            name="email"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -447,23 +475,35 @@ export function ContactSection() {
             Message
           </label>
           <textarea
+            name="message"
             rows={4}
             required
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder="Tell me about your role or project..."
+            placeholder="Type your message here..."
             className="w-full rounded-xl border border-slate-900/10 bg-white/80 px-4 py-2.5 text-sm text-slate-900 outline-none focus:border-sky-500 dark:border-white/15 dark:bg-slate-800/80 dark:text-white"
           />
         </div>
         <div className="flex justify-center">
           <button
             type="submit"
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-slate-950 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200"
+            disabled={sendStatus === "sending"}
+            className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-slate-950 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-wait disabled:opacity-70 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200"
           >
             <Send className="h-4 w-4" />
-            {sent ? "Email Client Opened" : "Send Message"}
+            {sendStatus === "sending"
+              ? "Sending..."
+              : sendStatus === "sent"
+                ? "Message Sent"
+                : sendStatus === "error"
+                  ? "Try Again"
+                  : "Send Message"}
           </button>
         </div>
+        <p aria-live="polite" className="text-center text-xs text-slate-600 dark:text-slate-300">
+          {sendStatus === "sent" && "Thanks! Your message has been submitted."}
+          {sendStatus === "error" && "We couldn't send your message. Please try again."}
+        </p>
       </form>
 
       <footer className="mt-14 text-center text-xs font-medium text-slate-700/80 dark:text-slate-400">
