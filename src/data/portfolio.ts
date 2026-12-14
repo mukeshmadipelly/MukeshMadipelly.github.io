@@ -7,6 +7,8 @@ export interface Project {
   fullDescription: string
   tech: string[]
   image: string
+  scene: string
+  screenshot?: string
   repoUrl: string
   highlights: { label: string; detail: string }[]
 }
@@ -40,11 +42,11 @@ export const PROFILE = {
   lastName: "MADIPELLY",
   role: "Associate Software Engineer · Zyrix AI Labs",
   tagline:
-    "AI-focused Software Engineer with hands-on experience in Python, LLM applications, and workflow automation. Experienced in building RAG systems, AI agents, browser test automation, and backend services that solve practical business needs.",
+    "I build AI agents, retrieval systems, and browser automation with Python, Java, and Playwright.",
   highlights: ["AI Agents & RAG", "Selenium & Playwright", "Python · AI & ML"],
   avatar: "/Images/IMG-0510.jpg",
   logo: "/Images/logo.png",
-  resumeUrl: "/Mukesh_Madipelly_Resume.pdf",
+  resumeUrl: "/Mukesh_AI_Engineer.pdf",
   email: "mukeshmadipelly03@gmail.com",
   location: "Hyderabad, India",
   socials: {
@@ -144,13 +146,14 @@ export const PROJECTS: Project[] = [
   {
     id: "db-agent",
     category: "AI Agent",
-    title: "DB Agent — AI Database Intelligence",
+    title: "DB Agent (AI Database Intelligence)",
     shortDescription:
       "Autonomous AI agent for PostgreSQL & Snowflake schema profiling and BI.",
     fullDescription:
       "Autonomous AI agent for PostgreSQL & Snowflake that profiles schemas and delivers natural-language business intelligence with a strict read-only SQL safety layer.",
     tech: ["Python", "Google ADK", "Gemini API", "Snowflake", "Streamlit"],
-    image: "/Images/db-agent.svg",
+    image: "/Images/projects/db-agent.webp?v=ui1",
+    scene: "DB Agent explains how customers and orders are linked and shows the SQL join.",
     repoUrl: "https://github.com/mukeshmadipelly/DataBase-Agent",
     highlights: [
       {
@@ -180,7 +183,8 @@ export const PROJECTS: Project[] = [
     fullDescription:
       "Full-stack Retrieval-Augmented Generation (RAG) agent web application built with Next.js, enabling grounded conversational querying over indexed documents.",
     tech: ["Next.js", "RAG", "LLM", "Vector Search"],
-    image: "/Images/rag-agent.jpg",
+    image: "/Images/projects/nextjs-rag.webp?v=ui1",
+    scene: "Document chat answers a question about solar output and cites the source page.",
     repoUrl: "https://github.com/mukeshmadipelly/NextJS-RAG-Agent",
     highlights: [
       {
@@ -206,7 +210,8 @@ export const PROJECTS: Project[] = [
     fullDescription:
       "Agent-first conversational commerce assistant with FastAPI, PostgreSQL full-text search, LangChain tool calling, Google Gemini, and a Next.js 14 SSE-streaming UI.",
     tech: ["FastAPI", "LangChain", "Gemini", "PostgreSQL", "Next.js 14"],
-    image: "/Images/shopping-agent.jpg",
+    image: "/Images/projects/shopping-agent.webp?v=ui1",
+    scene: "The shopping assistant compares two jars of organic honey under ₹500.",
     repoUrl: "https://github.com/mukeshmadipelly/Shopping-Agent-Using-Langchain",
     highlights: [
       {
@@ -237,7 +242,9 @@ export const PROJECTS: Project[] = [
     fullDescription:
       "Multilingual voice assistant with modular architecture, integrating external APIs for conversational AI and real-time information retrieval.",
     tech: ["Python", "Groq API", "Gemini API", "Hugging Face", "Google Search"],
-    image: "/Images/Major Project/Screenshot 2025-02-07 011004.png",
+    image: "/Images/projects/myra-voice.webp?v=ui1",
+    scene: "Myra displays a waveform while listening to a weather question.",
+    screenshot: "/Images/Major Project/Screenshot 2025-02-07 011004.png",
     repoUrl: "https://github.com/mukeshmadipelly/Smart-Voice-Based-Virtual-Assistant",
     highlights: [
       {
@@ -264,7 +271,9 @@ export const PROJECTS: Project[] = [
     fullDescription:
       "Developed an ANN-based stress classification model using sleep and psychological data from a dataset containing 1,000+ records, achieving 90% accuracy.",
     tech: ["Python", "ANN", "MySQL", "Scikit-Learn"],
-    image: "/Images/smartmate.jpg",
+    image: "/Images/projects/stress-detection.webp?v=ui1",
+    scene: "An example stress assessment shows the model prediction and input values.",
+    screenshot: "/Images/HumanStressdetectionProject/Screenshot 2024-11-11 185703.png",
     repoUrl: "https://github.com/mukeshmadipelly/Human-Stress-Detection-System",
     highlights: [
       {
@@ -286,7 +295,9 @@ export const PROJECTS: Project[] = [
     fullDescription:
       "Smart attendance tracking system using facial recognition with OpenCV and LBPH achieving 80%+ accuracy in real-time classroom/office capture.",
     tech: ["Python", "OpenCV", "LBPH"],
-    image: "/Images/Minor Project/Screenshot_20240505_145710.png",
+    image: "/Images/projects/face-attendance.webp?v=ui1",
+    scene: "The attendance app confirms a face match and records the check-in time.",
+    screenshot: "/Images/Minor Project/Screenshot_20240505_145710.png",
     repoUrl: "https://github.com/mukeshmadipelly/Face-Recognition-Attendance-System",
     highlights: [
       {
@@ -308,7 +319,9 @@ export const PROJECTS: Project[] = [
     fullDescription:
       "Interactive Power BI dashboard analyzing sales trends, top-performing products, and customer behavior backed by MS SQL Server.",
     tech: ["Power BI", "Excel", "MS SQL Server"],
-    image: "/Images/Pizza sales Report/Screenshot 2025-07-15 142328.png",
+    image: "/Images/projects/pizza-sales.webp?v=ui1",
+    scene: "The sales dashboard compares orders by weekday and highlights the Friday peak.",
+    screenshot: "/Images/Pizza sales Report/Screenshot 2025-07-15 142328.png",
     repoUrl: "https://github.com/mukeshmadipelly/Pizza-Sales-Report",
     highlights: [
       {
@@ -325,47 +338,48 @@ export const PROJECTS: Project[] = [
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
-    title: "AI & LLMs",
-    skills: [
-      "RAG",
-      "Google ADK",
-      "Prompt Engineering",
-      "System Prompts",
-      "Embeddings",
-      "ChromaDB",
-      "Tool Calling",
-      "Ollama",
-      "Hugging Face",
-      "LLM Evaluation",
-      "Neural Networks",
-      "ML Algorithms",
-    ],
-  },
-  {
     title: "Languages",
-    skills: ["Python", "Java", "JavaScript", "TypeScript", "SQL"],
+    skills: ["Python", "Java", "SQL"],
   },
   {
-    title: "Test & Workflow Automation",
-    skills: ["Selenium", "Playwright", "n8n", "Wexa.ai", "Vertex AI Agent Engine"],
+    title: "AI/ML Concepts",
+    skills: ["Machine Learning", "Deep Learning", "Natural Language Processing", "Transformers"],
   },
   {
-    title: "Backend, Web & Databases",
+    title: "RAG and Search",
     skills: [
-      "FastAPI",
-      "Next.js",
-      "React",
-      "REST APIs",
-      "GraphQL",
-      "RabbitMQ",
-      "PostgreSQL",
-      "Snowflake",
-      "MySQL",
+      "Retrieval-Augmented Generation (RAG)",
+      "Embeddings",
+      "Semantic Search",
+      "ChromaDB",
     ],
   },
   {
-    title: "Tools & Core Concepts",
-    skills: ["Git", "GitHub", "Docker", "Postman", "Power BI", "OOP", "DSA", "System Design"],
+    title: "Agents and Orchestration",
+    skills: [
+      "LangChain",
+      "LangGraph",
+      "Google ADK",
+      "n8n",
+      "AI Agents",
+      "Multi-Agent Workflows",
+    ],
+  },
+  {
+    title: "LLM Evaluation",
+    skills: ["LLM Evaluation", "LLM-as-Judge", "Human-in-the-Loop Review"],
+  },
+  {
+    title: "Backend and APIs",
+    skills: ["FastAPI", "RESTful APIs", "Server-Sent Events (SSE)", "PostgreSQL"],
+  },
+  {
+    title: "Cloud and Development Tools",
+    skills: ["AWS EC2", "Docker", "Git", "GitHub", "Amazon Bedrock"],
+  },
+  {
+    title: "Testing",
+    skills: ["Test automation", "Selenium", "Playwright", "End-to-End Testing"],
   },
 ]
 

@@ -1,143 +1,447 @@
-import { useEffect, useRef, useState } from "react"
-import { FileText, Github, Linkedin, Mail, Moon, Sun } from "lucide-react"
-import { Dock, DockCard, DockDivider } from "@/components/Dock"
-import { PillNav, type NavItem } from "@/components/PillNav"
-import { ProjectsGallery } from "@/components/ProjectsGallery"
+import { useEffect, useRef, useState, type FormEvent } from "react"
 import {
-  ContactSection,
-  ExperienceSection,
-  HeroSection,
-  SkillsSection,
-} from "@/components/Sections"
-import { VantaClouds } from "@/components/VantaClouds"
-import { PROFILE } from "@/data/portfolio"
+  ArrowDownRight,
+  ArrowUp,
+  ArrowUpRight,
+  Download,
+  Github,
+  Instagram,
+  Linkedin,
+  Mail,
+  MapPin,
+  Menu,
+  Moon,
+  Plus,
+  Sun,
+  X,
+} from "lucide-react"
+import { PointCloud } from "./components/PointCloud"
+import {
+  PROFILE,
+  PROJECTS,
+  EXPERIENCES,
+  SKILL_GROUPS,
+  EDUCATION,
+  CERTIFICATIONS,
+  type Project,
+} from "./data/portfolio"
+import { useModalScrollLock } from "./lib/useModalScrollLock"
 
-const NAV_ITEMS: NavItem[] = [
-  { id: "home", label: "Home" },
-  { id: "experience", label: "Experience" },
-  { id: "projects", label: "Projects" },
-  { id: "skills", label: "Skills" },
-  { id: "contact", label: "Contact" },
-]
+const sections = ["Home", "Experience", "Projects", "Skills", "Contact"]
 
-export function App() {
-  const [isDark, setIsDark] = useState(false)
-  const [activeSection, setActiveSection] = useState("home")
-  const isProgrammaticScroll = useRef(false)
-  const scrollLockTimer = useRef<number | null>(null)
-
+function Header({ light, toggle }: { light: boolean; toggle: () => void }) {
+  const [open, setOpen] = useState(false)
+  const menu = useRef<HTMLButtonElement>(null)
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", isDark)
-  }, [isDark])
-
-  // Track active section on scroll for the top PillNav (paused during programmatic smooth-scroll)
+    if (open) document.querySelector<HTMLAnchorElement>("#nav a")?.focus()
+  }, [open])
+  const [active, setActive] = useState("Home")
   useEffect(() => {
-    const ids = NAV_ITEMS.map((item) => item.id)
-    const onScroll = () => {
-      if (isProgrammaticScroll.current) return
-      const scrollY = window.scrollY + window.innerHeight * 0.35
-      let current = "home"
-      for (const id of ids) {
-        const el = document.getElementById(id)
-        if (el) {
-          const top = el.getBoundingClientRect().top + window.scrollY
-          if (top <= scrollY) {
-            current = id
-          }
-        }
-      }
-      setActiveSection(current)
+    function track() {
+      const current = sections.filter(
+        (s) =>
+          document.getElementById(s.toLowerCase())!.getBoundingClientRect()
+            .top <=
+          innerHeight * 0.3,
+      )
+      setActive(
+        scrollY + innerHeight >= document.documentElement.scrollHeight - 2
+          ? "Contact"
+          : current[current.length - 1] || "Home",
+      )
     }
-    window.addEventListener("scroll", onScroll, { passive: true })
-    onScroll()
-    return () => window.removeEventListener("scroll", onScroll)
+    track()
+    window.addEventListener("scroll", track)
+    return () => window.removeEventListener("scroll", track)
   }, [])
-
-  const scrollToSection = (id: string) => {
-    isProgrammaticScroll.current = true
-    if (scrollLockTimer.current) window.clearTimeout(scrollLockTimer.current)
-    scrollLockTimer.current = window.setTimeout(() => {
-      isProgrammaticScroll.current = false
-    }, 850)
-
-    setActiveSection(id)
-    if (id === "home") {
-      window.scrollTo({ top: 0, behavior: "smooth" })
-      return
-    }
-    const el = document.getElementById(id)
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" })
-    }
-  }
-
   return (
-    <div className="relative min-h-screen text-slate-900 dark:text-slate-100">
-      <VantaClouds isDark={isDark} />
-
-      <PillNav
-        items={NAV_ITEMS}
-        activeId={activeSection}
-        onSelect={scrollToSection}
-      />
-
-      <main>
-        <HeroSection onNavigate={scrollToSection} />
-        <ExperienceSection />
-        <ProjectsGallery />
-        <SkillsSection />
-        <ContactSection />
-      </main>
-
-      <footer className="fixed bottom-20 left-3 z-40 rounded-full border border-white/60 bg-white/70 px-3 py-1.5 text-[11px] font-medium text-slate-600 shadow-sm backdrop-blur-xl sm:bottom-4 sm:left-4 dark:border-white/15 dark:bg-slate-900/75 dark:text-slate-300">
-        Made by <span className="font-semibold text-slate-800 dark:text-slate-100">Mukesh Madipelly</span>
-      </footer>
-
-      <Dock>
-        <DockCard
-          id="github"
-          label="GitHub"
-          href={PROFILE.socials.github}
-          external
+    <header
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && open) {
+          setOpen(false)
+          menu.current?.focus()
+        }
+      }}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false)
+      }}
+    >
+      <div className="wrap bar">
+        <a
+          href="#home"
+          aria-label="Mukesh Madipelly home"
+          onClick={() => setOpen(false)}
         >
-          <Github className="h-5 w-5" />
-        </DockCard>
+          <svg
+            className="mark"
+            viewBox="0 0 62 32"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="5"
+            strokeLinejoin="miter"
+          >
+            <path d="M3 29 9 5 17 22 31 5 26 29 M26 29 31 5 39 22 54 5 49 29" />
+            <circle cx="59" cy="26" r="3" fill="var(--accent)" stroke="none" />
+          </svg>
+        </a>
+        <nav id="nav" className={open ? "open" : ""}>
+          {sections.map((s) => (
+            <a
+              key={s}
+              aria-current={active === s ? "location" : undefined}
+              href={"#" + s.toLowerCase()}
+              onClick={() => setOpen(false)}
+            >
+              {s}
+            </a>
+          ))}
+        </nav>
+        <div className="tools">
+          <button
+            onClick={toggle}
+            aria-label={light ? "Dark mode" : "Light mode"}
+          >
+            {light ? <Moon /> : <Sun />}
+          </button>
+          <a className="btn resume" href={PROFILE.resumeUrl} download>
+            Resume <Download />
+          </a>
+          <button
+            ref={menu}
+            className="menu"
+            aria-label="Menu"
+            aria-controls="nav"
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
+      </div>
+    </header>
+  )
+}
 
-        <DockCard
-          id="linkedin"
-          label="LinkedIn"
-          href={PROFILE.socials.linkedin}
-          external
-        >
-          <Linkedin className="h-5 w-5" />
-        </DockCard>
-
-        <DockCard id="email" label="Email" href={PROFILE.socials.email}>
-          <Mail className="h-5 w-5" />
-        </DockCard>
-
-        <DockCard
-          id="resume"
-          label="Resume PDF"
-          href={PROFILE.resumeUrl}
-          external
-        >
-          <FileText className="h-5 w-5" />
-        </DockCard>
-
-        <DockDivider />
-
-        <DockCard
-          id="theme"
-          label={isDark ? "Day Sky" : "Night Sky"}
-          onClick={() => setIsDark((prev) => !prev)}
-          active={isDark}
-        >
-          {isDark ? <Sun className="h-5 w-5 text-amber-400" /> : <Moon className="h-5 w-5" />}
-        </DockCard>
-      </Dock>
+function Socials() {
+  return (
+    <div className="social">
+      <a href={PROFILE.socials.github} aria-label="GitHub">
+        <Github />
+      </a>
+      <a href={PROFILE.socials.linkedin} aria-label="LinkedIn">
+        <Linkedin />
+      </a>
+      <a href={PROFILE.socials.email} aria-label="Email">
+        <Mail />
+      </a>
+      <a href={PROFILE.socials.instagram} aria-label="Instagram">
+        <Instagram />
+      </a>
     </div>
   )
 }
 
-export default App
+function ProjectDetail({
+  project,
+  close,
+}: {
+  project: Project
+  close: () => void
+}) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const [showScreen, setShowScreen] = useState(false)
+  useModalScrollLock(true)
+  useEffect(() => {
+    const el = dialog.current!
+    el.showModal()
+    return () => el.close()
+  }, [])
+  return (
+    <dialog
+      ref={dialog}
+      onCancel={close}
+      aria-labelledby="title"
+      onClick={(e) => {
+        if (e.target === dialog.current) close()
+      }}
+    >
+      <div className="project-bar">
+        <small>{project.category} {project.period}</small>
+        <button className="close" aria-label="Close project" onClick={close}>
+          <X />
+        </button>
+      </div>
+      <article tabIndex={0} aria-label="Project details">
+        <h3 id="title">{project.title}</h3>
+        <p>{project.fullDescription}</p>
+        <img
+          src={showScreen && project.screenshot ? project.screenshot : project.image}
+          alt={showScreen ? project.title + " interface" : project.scene}
+        />
+        <div className="image-caption">
+          <span>{showScreen ? "App screenshot" : "Interface mockup · Sample data"}</span>
+          {project.screenshot && (
+            <button onClick={() => setShowScreen(!showScreen)}>
+              {showScreen ? "Show mockup" : "View app screenshot"}
+            </button>
+          )}
+        </div>
+        {project.highlights.map((h) => (
+          <p key={h.label}>
+            <strong>{h.label}</strong>
+            <br />
+            {h.detail}
+          </p>
+        ))}
+        <p>{project.tech.join(" · ")}</p>
+        <a className="btn primary" href={project.repoUrl}>
+          View on GitHub <ArrowUpRight />
+        </a>
+      </article>
+    </dialog>
+  )
+}
+
+function Projects() {
+  const [selected, select] = useState<Project>()
+  const [preview, show] = useState(PROJECTS[0])
+  return (
+    <section id="projects">
+      <h2>Projects</h2>
+      <div className="split">
+        <button
+          className="preview"
+          aria-label={"Open " + preview.title}
+          onClick={() => select(preview)}
+        >
+          <img key={preview.id} loading="lazy" src={preview.image} alt="" />
+          <span>{preview.tech.join(" · ")}</span>
+        </button>
+        <div>
+          {PROJECTS.map((p) => (
+            <button
+              key={p.id}
+              className="project"
+              onFocus={() => show(p)}
+              onMouseEnter={() => show(p)}
+              onClick={() => select(p)}
+            >
+              <img
+                className="thumbnail"
+                src={p.image}
+                srcSet={`${p.image.replace(".webp", "-small.webp")} 288w, ${p.image} 1200w`}
+                sizes="(max-width: 600px) 88vw, (max-width: 840px) 22vw, 120px"
+                width="288"
+                height="192"
+                loading="lazy"
+                alt=""
+              />
+              <span>
+                <strong>{p.title}</strong>
+                {p.shortDescription}
+              </span>
+              <ArrowUpRight />
+            </button>
+          ))}
+        </div>
+      </div>
+      {selected && (
+        <ProjectDetail project={selected} close={() => select(undefined)} />
+      )}
+    </section>
+  )
+}
+
+function Contact() {
+  const [status, set] = useState("idle")
+  async function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    const form = e.currentTarget
+    const fields = Object.fromEntries(new FormData(form))
+    set("sending")
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/" + PROFILE.email, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          ...fields,
+          _subject: "Portfolio inquiry from " + fields.name,
+          _template: "table",
+        }),
+        signal: AbortSignal.timeout(15000),
+      })
+      if (!res.ok || String((await res.json()).success) !== "true")
+        throw Error()
+      form.reset()
+      set("sent")
+    } catch {
+      set("error")
+    }
+  }
+  return (
+    <section id="contact" className="split">
+      <div>
+        <img
+          className="portrait"
+          src={PROFILE.avatar}
+          alt={PROFILE.name}
+          loading="lazy"
+        />
+        <h2>Get in touch</h2>
+        <a className="email" href={PROFILE.socials.email}>
+          {PROFILE.email} <ArrowUpRight />
+        </a>
+        <Socials />
+      </div>
+      <form
+        onSubmit={submit}
+        onChange={() => {
+          if (status !== "sending") set("idle")
+        }}
+      >
+        <label>
+          Name
+          <input required name="name" autoComplete="name" />
+        </label>
+        <label>
+          Email
+          <input required name="email" type="email" autoComplete="email" />
+        </label>
+        <label>
+          Message
+          <textarea name="message" rows={4} required />
+        </label>
+        <button className="btn primary" disabled={status === "sending"}>
+          {status === "sending" ? "Sending…" : "Send message"} <ArrowUpRight />
+        </button>
+        <p role="status">
+          {status === "sent"
+            ? "Message sent. Thank you."
+            : status === "error"
+              ? "Couldn’t send your message. Try again or email me directly."
+              : ""}
+        </p>
+      </form>
+    </section>
+  )
+}
+
+export function App() {
+  const [light, setLight] = useState(() => {
+    try {
+      return localStorage.getItem("theme") !== "dark"
+    } catch {
+      return true
+    }
+  })
+  function toggle() {
+    try {
+      localStorage.theme = light ? "dark" : "light"
+    } catch {
+      /* Storage may be disabled. */
+    }
+    setLight(!light)
+  }
+  const [first, last] = PROFILE.name.split(" ")
+  return (
+    <div className={light ? "site light" : "site"} id="home">
+      <Header light={light} toggle={toggle} />
+      <main className="wrap">
+        <div className="hero">
+          <div className="intro">
+            <div className="role">
+              {EXPERIENCES[0].role} at {EXPERIENCES[0].company}
+            </div>
+            <h1>
+              {first}
+              <br />
+              {last}
+              <span>.</span>
+            </h1>
+            <p>{PROFILE.tagline}</p>
+            <div className="actions">
+              <a href="#projects" className="btn primary">
+                View projects <ArrowDownRight />
+              </a>
+              <a href="#contact" className="btn">
+                Get in touch <ArrowUpRight />
+              </a>
+            </div>
+            <div className="meta">
+              <Socials />
+              <span>
+                <MapPin />
+                {PROFILE.location}
+              </span>
+            </div>
+          </div>
+          <PointCloud light={light} />
+        </div>
+        <section id="experience">
+          <h2>Experience</h2>
+          {EXPERIENCES.map((job) => (
+            <details key={job.company}>
+              <summary>
+                <small>{job.period}</small>
+                <div>
+                  <h3>{job.company}</h3>
+                  {job.role}
+                </div>
+                <Plus />
+              </summary>
+              <div className="job">
+                <strong>{job.impacts.join(" · ")}</strong>
+                <ul>
+                  {job.bullets.map((b) => (
+                    <li key={b}>{b}</li>
+                  ))}
+                </ul>
+                <p>{job.stack.join(" · ")}</p>
+              </div>
+            </details>
+          ))}
+        </section>
+        <Projects />
+        <section id="skills">
+          <h2>Skills</h2>
+          {SKILL_GROUPS.map((g) => (
+            <div className="group" key={g.title}>
+              <strong>{g.title}</strong>
+              <div>{g.skills.join("  ·  ")}</div>
+            </div>
+          ))}
+        </section>
+        <section className="split">
+          <div>
+            <h2>Education</h2>
+            {EDUCATION.map((d) => (
+              <article key={d.degree}>
+                <small>
+                  {d.period} · GPA {d.gpa}
+                </small>
+                <strong>{d.degree}</strong>
+                {d.institution}
+              </article>
+            ))}
+          </div>
+          <div>
+            <h2>Credentials</h2>
+            {CERTIFICATIONS.map((c) => (
+              <article key={c}>{c}</article>
+            ))}
+          </div>
+        </section>
+        <Contact />
+      </main>
+      <footer className="wrap">
+        © {new Date().getFullYear()} {PROFILE.name}
+        <a href="#home">
+          Back to top <ArrowUp />
+        </a>
+      </footer>
+    </div>
+  )
+}
