@@ -459,6 +459,15 @@ dialog img {
   background: var(--bg);
   margin-bottom: 0;
 }
+dialog video {
+  width: 100%;
+  max-height: 52svh;
+  display: block;
+  object-fit: contain;
+  border-radius: 12px;
+  background: var(--bg);
+  margin-bottom: 0;
+}
 .image-caption {
   display: flex;
   align-items: center;
@@ -467,6 +476,12 @@ dialog img {
   min-height: 44px;
   font-size: 13px;
   margin-bottom: 16px;
+}
+.caption-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
 }
 .image-caption button {
   color: var(--accent);

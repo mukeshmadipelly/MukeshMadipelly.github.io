@@ -9,6 +9,7 @@ export interface Project {
   image: string
   scene: string
   screenshot?: string
+  video?: string
   repoUrl: string
   highlights: { label: string; detail: string }[]
 }
@@ -143,6 +144,44 @@ export const EXPERIENCES: ExperienceItem[] = [
 ]
 
 export const PROJECTS: Project[] = [
+  {
+    id: "docecho",
+    category: "Local AI · RAG",
+    title: "DocEcho (Local Document Chat)",
+    shortDescription:
+      "Local RAG app for cited document chat across PDFs, scans, and Office files.",
+    fullDescription:
+      "Local, offline-capable document chat and RAG workspace for Windows built with Python, FastAPI, Qdrant, SQLite, and Ollama. Query PDFs, scanned documents via OCR, and Office files with hybrid search, numbered source citations, guardrail verification, and offline voice controls.",
+    tech: ["Python", "FastAPI", "Qdrant", "Ollama", "SQLite"],
+    image: "/Images/projects/docecho.webp?v=ui1",
+    scene:
+      "DocEcho answers a hotel check-out question and opens the highlighted PDF source passage.",
+    screenshot: "/Images/projects/docecho-app.jpg",
+    video: "/videos/DocEcho-LinkedIn.mp4",
+    repoUrl: "https://github.com/mukeshmadipelly/docecho",
+    highlights: [
+      {
+        label: "Hybrid Search & Citations",
+        detail:
+          "Vector and keyword fallback retrieval with numbered references linking to exact source passages.",
+      },
+      {
+        label: "100% Local & Private",
+        detail:
+          "Runs offline on Windows via Ollama (Qwen3 4B / all-minilm), Qdrant, SQLite, and automatic OCR.",
+      },
+      {
+        label: "Grounded Guardrails",
+        detail:
+          "Prompt-injection filtering and deterministic checks of numbers, dates, and IDs against excerpts.",
+      },
+      {
+        label: "Multi-User & Voice",
+        detail:
+          "Isolated local accounts, shared team policy PDFs, local TTS playback, and Whisper.cpp dictation.",
+      },
+    ],
+  },
   {
     id: "db-agent",
     category: "AI Agent",

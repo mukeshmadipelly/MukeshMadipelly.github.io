@@ -149,7 +149,9 @@ function ProjectDetail({
   close: () => void
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
-  const [showScreen, setShowScreen] = useState(false)
+  const [mediaMode, setMediaMode] = useState<"video" | "mockup" | "screenshot">(
+    project.video ? "video" : "mockup",
+  )
   useModalScrollLock(true)
   useEffect(() => {
     const el = dialog.current!
@@ -174,16 +176,46 @@ function ProjectDetail({
       <article tabIndex={0} aria-label="Project details">
         <h3 id="title">{project.title}</h3>
         <p>{project.fullDescription}</p>
-        <img
-          src={showScreen && project.screenshot ? project.screenshot : project.image}
-          alt={showScreen ? project.title + " interface" : project.scene}
-        />
+        {mediaMode === "video" && project.video ? (
+          <video
+            controls
+            playsInline
+            preload="metadata"
+            src={project.video}
+            aria-label={project.title + " demo video"}
+          />
+        ) : (
+          <img
+            src={mediaMode === "screenshot" && project.screenshot ? project.screenshot : project.image}
+            alt={mediaMode === "screenshot" ? project.title + " interface" : project.scene}
+          />
+        )}
         <div className="image-caption">
-          <span>{showScreen ? "App screenshot" : "Interface mockup · Sample data"}</span>
-          {project.screenshot && (
-            <button onClick={() => setShowScreen(!showScreen)}>
-              {showScreen ? "Show mockup" : "View app screenshot"}
-            </button>
+          <span>
+            {mediaMode === "video"
+              ? "Demo video"
+              : mediaMode === "screenshot"
+                ? "App screenshot"
+                : "Interface mockup · Sample data"}
+          </span>
+          {(project.video || project.screenshot) && (
+            <div className="caption-actions">
+              {project.video && mediaMode !== "video" && (
+                <button onClick={() => setMediaMode("video")}>
+                  Watch demo video
+                </button>
+              )}
+              {mediaMode !== "mockup" && (
+                <button onClick={() => setMediaMode("mockup")}>
+                  Show mockup
+                </button>
+              )}
+              {project.screenshot && mediaMode !== "screenshot" && (
+                <button onClick={() => setMediaMode("screenshot")}>
+                  View app screenshot
+                </button>
+              )}
+            </div>
           )}
         </div>
         {project.highlights.map((h) => (
